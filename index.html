@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdi+ - Plateforme Vert & Digital</title>
+    <style>
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green: #27ae60;
+            --digital-blue: #3498db;
+            --light-bg: #f5f9fc;
+            --dark-text: #2c3e50;
+            --accent-orange: #e67e22;
+            --light-gray: #ecf0f1;
+            --dark-gray: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--digital-blue) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .cta-button {
+            background-color: white;
+            color: var(--primary-green);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .hero {
+            padding: 8rem 2rem 4rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2327ae60" opacity="0.1"/><path d="M0 0L100 100" stroke="%2327ae60" stroke-width="2" opacity="0.2"/></svg>');
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--digital-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .features {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+        
+        .user-types {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #eef5f9 100%);
+        }
+        
+        .user-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .user-tab {
+            padding: 1rem 2rem;
+            background: white;
+            margin: 0.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .user-tab.active {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .user-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-seedling"></i></span>
+                <span>Verdi+</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Formations</a></li>
+                    <li><a href="#">Métiers</a></li>
+                    <li><a href="#">Entreprises</a></li>
+                    <li><a href="#">À propos</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button">Commencer</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Révolutionne ton avenir vert et digital</h1>
+            <p>La plateforme intelligente qui connecte les talents aux opportunités des économies verte et numérique en Afrique francophone</p>
+            <button class="cta-button">Découvrir Verdi+</button>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">5M</div>
+                    <div class="stat-label">Emplois à créer d'ici 2030</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Métiers du digital n'existent pas encore</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+200</div>
+                    <div class="stat-label">Formations disponibles</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Comment Verdi+ transforme ton parcours</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>IA Personnalisée</h3>
+                <p>Notre intelligence artificielle analyse ton profil et te recommande des parcours sur mesure adaptés à tes compétences et aspirations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Formations Immersives</h3>
+                <p>Découvre des contenus engageants avec storytelling, réalité augmentée et projets pratiques pour apprendre par l'expérience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Matching Intelligent</h3>
+                <p>Connecte avec des mentors, entreprises et formations qui correspondent exactement à ton profil et tes ambitions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Dashboard Personnalisé</h3>
+                <p>Suis ta progression, acquiers des badges de compétences et visualise ton évolution vers les métiers d'avenir</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="user-types">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Verdi+ pour tous les acteurs de l'écosystème</h2>
+        <div class="user-tabs">
+            <div class="user-tab active">Étudiants & Jeunes</div>
+            <div class="user-tab">Experts & Mentors</div>
+            <div class="user-tab">Entreprises</div>
+            <div class="user-tab">Instituts de Formation</div>
+        </div>
+        
+        <div class="user-content">
+            <h3>Pour les étudiants et jeunes diplômés</h3>
+            <p>Que tu sois en classe de 2nd à Kédougou ou récent bachelier à Dakar, Verdi+ t'accompagne dans ta découverte des métiers d'avenir verts et digitaux.</p>
+            <ul style="margin: 1rem 0 1rem 2rem;">
+                <li>Découvre des métiers qui correspondent à ta personnalité</li>
+                <li>Accède à des formations adaptées à ton niveau et tes moyens</li>
+                <li>Bénéficie de contenus engageants avec storytelling et exemples de réussite locaux</li>
+                <li>Tracke tes progrès et construis ton portfolio numérique</li>
+            </ul>
+            <button class="cta-button">Créer mon profil étudiant</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>Verdi+ - Plateforme Vert & Digital pour l'Afrique Francophone</p>
+        <p>© 2023 Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // Script pour la navigation entre les types d'utilisateurs
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.user-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Retirer la classe active de tous les onglets
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Ajouter la classe active à l'onglet cliqué
+                    tab.classList.add('active');
+                    
+                    // Ici, nous mettrions à jour le contenu en fonction de l'onglet sélectionné
+                    // Pour cette démo, nous gardons le même contenu
+                });
+            });
+        });
+    </script>
+</body>
+</html>
